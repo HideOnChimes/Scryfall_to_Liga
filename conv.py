@@ -538,7 +538,9 @@ def db_connect(dbname, schema=None):
     if schema:
         if not re.fullmatch(r"[a-z0-9_]+", schema):
             sys.exit(f"schema invalido: {schema!r} (so a-z, 0-9 e _)")
-        kw["options"] = f"-c search_path={schema}"
+        # catalogo de cartas (card_set, card, card_print, language, extra) fica no schema global
+        # catalog desde 2026-12-03; o estoque continua no schema da loja
+        kw["options"] = f"-c search_path={schema},catalog"
     return psycopg.connect(**kw)
 
 
